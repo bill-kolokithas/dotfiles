@@ -4,22 +4,17 @@ return {
     sources = {
       path = {
         relative_to = function(buf, _)
-          -- Find the .git directory relative to the current buffer
-          local ok, path = pcall(vim.fn.expand, "%:p:h")
-          if not ok or path == "" then
-            return ""
-          end
+        local path = vim.api.nvim_buf_get_name(buf)
+        if path == "" then return "" end
+        path = vim.fn.fnamemodify(path, ":h")
 
-          local git_dir = vim.fn.finddir(".git", path .. ";")
-
-          -- If found, remove the "/.git" part to get the project root
-          if git_dir ~= "" then
-            return vim.fn.fnamemodify(git_dir, ":h")
-          end
-
-          -- Fall back to buffer's working directory if no .git directory is found
-          return pcall(vim.fn.getcwd, buf) and vim.fn.getcwd(buf) or ""
+        local git_dir = vim.fn.finddir(".git", path .. ";")
+        if git_dir ~= "" then
+          return vim.fn.fnamemodify(git_dir, ":h")
         end
+
+        return path
+      end
       }
     },
     bar = {

@@ -9,7 +9,6 @@ end, { desc = 'Quit all' })
 
 vim.keymap.set('t', '<Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
 vim.keymap.set('n', '<Tab>', "<C-w>w", { desc = 'Cycle windows' })
-vim.keymap.set('n', '<C-l>', '<cmd>nohlsearch<CR>', { desc = 'Clear highlight' })
 vim.keymap.set('n', '<C-;>', '<cmd>set relativenumber!<CR>', { desc = 'Toggle relative number' })
 
 vim.keymap.set('n', '<C-2>', function()
@@ -24,9 +23,7 @@ end, { silent = false, desc = "Repeat last Ex command" })
 vim.keymap.set('v', '<', '<gv')
 vim.keymap.set('v', '>', '>gv')
 vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = 'Go to definition' })
-vim.keymap.set("n", "gr", vim.lsp.buf.references, { desc = 'Find references' })
-vim.keymap.set("n", ")", function() require('nvim-treesitter.incremental_selection').scope_incremental() end, { desc = 'Treesitter scope increment' })
-vim.keymap.set("n", "(", function() require('nvim-treesitter.incremental_selection').scope_decremental() end, { desc = 'Treesitter scope decrement' })
+vim.keymap.set("n", "gsr", vim.lsp.buf.rename, { desc = 'LSP rename' })
 
 -- Save to system clipboard
 vim.keymap.set({'n', 'v'}, 'gy', '"+y')

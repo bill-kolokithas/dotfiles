@@ -1,6 +1,6 @@
 return {
   'stevearc/oil.nvim',
-  cmd = 'Oil',
+  lazy = false,
   config = function()
     require('oil').setup({
       default_file_explorer = true,
