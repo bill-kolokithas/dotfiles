@@ -45,7 +45,10 @@ vim.keymap.set('n', '<F4>', function()
   end
 end, { desc = 'toggle diffview history' })
 
-vim.keymap.set('n', '<F5>', '<cmd>UndotreeToggle<CR>', { desc = 'toggle Undotree' })
+vim.keymap.set('n', '<F5>', function()
+  vim.cmd.packadd('nvim.undotree')
+  vim.cmd.Undotree()
+end, { desc = 'toggle Undotree' })
 
 local dim_enabled = false
 vim.keymap.set("n", "<F6>", function()
@@ -61,31 +64,8 @@ vim.keymap.set("n", "<F6>", function()
 end, { desc = "Toggle dim" })
 
 vim.keymap.set('n', '<F7>', '<cmd>GrugFar<CR>', { desc = 'toggle Grugfar' })
-vim.keymap.set('n', '<F8>', '<cmd>AerialToggle left<CR>', { desc = 'toggle Aerial' })
 vim.keymap.set('n', '<leader>m', '<cmd>RenderMarkdown toggle<CR>', { desc = 'Render Markdown' })
 vim.keymap.set('n', '<leader>gb', '<cmd>Gitsigns blame<CR>', { desc = 'Git blame' })
-vim.keymap.set('n', '<leader>p', '<cmd>Grapple open_tags<CR>', { desc = 'Open Grapple tags' })
-vim.keymap.set('n', '<leader>P', function()
-  -- Collect all non-empty buffer names
-  local buffers = {}
-  for _, buf in ipairs(vim.api.nvim_list_bufs()) do
-    local name = vim.api.nvim_buf_get_name(buf)
-    if name ~= "" then
-      table.insert(buffers, name)
-    end
-  end
-
-  -- Launch fzf-lua with the list of buffers
-  require("fzf-lua").fzf_exec(buffers, {
-    prompt = 'Select buffer for Grapple tag> ',
-    actions = {
-      ['default'] = function(selected)
-        local choice = selected[1]
-        require("grapple").tag({ path = choice })
-      end,
-    },
-  })
-end, { desc = 'Set Grapple tag' })
 
 -- Goto buffer by number
 for i = 1, 9 do

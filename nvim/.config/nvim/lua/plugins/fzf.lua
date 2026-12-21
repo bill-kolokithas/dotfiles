@@ -8,6 +8,7 @@ return {
     },
     {
       "elanmed/fzf-lua-frecency.nvim",
+      submodules = false,
       config = true
     }
   },

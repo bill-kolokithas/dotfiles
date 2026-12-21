@@ -28,21 +28,4 @@ return {
       multiline_threshold = 1,
     },
   },
-  {
-    "nvim-treesitter/nvim-treesitter-textobjects",
-    branch = "main",
-    dependencies = { "nvim-treesitter/nvim-treesitter" },
-    keys = {
-      {
-        "<leader>a",
-        function() require("nvim-treesitter-textobjects.swap").swap_next("@parameter.inner") end,
-        desc = "Swap parameter next",
-      },
-      {
-        "<leader>A",
-        function() require("nvim-treesitter-textobjects.swap").swap_previous("@parameter.inner") end,
-        desc = "Swap parameter previous",
-      },
-    },
-  },
 }

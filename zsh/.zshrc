@@ -18,7 +18,7 @@ function TRAPINT() {
 HISTFILE=~/.histfile
 HISTSIZE=8000
 SAVEHIST=8000
-setopt append_history inc_append_history share_history
+setopt extended_history hist_fcntl_lock inc_append_history share_history
 setopt hist_ignore_all_dups hist_ignore_space hist_verify
 
 # git integration
@@ -124,9 +124,11 @@ alias grep='grep --color=auto'
 alias ..="cd .."
 alias ...="cd ../../"
 alias vi='nvim'
-alias cp='cp -i'
-alias mv='mv -i'
-alias rm='rm -i'
+if [[ -z $CLAUDECODE ]]; then
+  alias cp='cp -i'
+  alias mv='mv -i'
+  alias rm='rm -i'
+fi
 alias be='bundle exec'
 alias fd='fdfind'
 
@@ -144,3 +146,10 @@ export NVM_DIR="$HOME/.nvm"
 alias yazi='~/Downloads/yazi-x86_64-unknown-linux-musl/yazi'
 
 [[ -f ~/.zsh_aliases_private ]] && source ~/.zsh_aliases_private
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/billk/.local/bin:$PATH"
+
+# sentry
+fpath=("/home/billk/.local/share/zsh/site-functions" $fpath)

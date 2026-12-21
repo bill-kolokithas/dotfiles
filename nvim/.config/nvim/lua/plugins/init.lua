@@ -1,6 +1,5 @@
 return {
   { "tpope/vim-repeat" },
-  { "bronson/vim-visual-star-search" },
   { "lervag/file-line" },
   { "romgrk/barbar.nvim" },
   { "sindrets/diffview.nvim" },
